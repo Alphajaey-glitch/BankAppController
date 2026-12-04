@@ -14,7 +14,7 @@ namespace BankAppUsingController.Controllers
         [Route("/account-details")]
         public IActionResult AccountDetails()
         {
-            var account = new { AccountNumber = 1001, AccountHolderName = "Example Name", CurentBalance = 5000 };
+            var account = new { AccountNumber = 1001, AccountHolderName = "Example Name", CurrentBalance = 5000 };
 
             return Json(account);
         }
@@ -31,7 +31,7 @@ namespace BankAppUsingController.Controllers
         [Route("/get-current-balance/{accountNumber:int?}")]
         public IActionResult GetCurrentAccountBalance()
         {
-            var account = new { AccountNumber = 1001, AccountHolderName = "Example Name", CurentBalance = 5000 };
+            var account = new { AccountNumber = 1001, AccountHolderName = "Example Name", CurrentBalance = 5000 };
 
             if (string.IsNullOrEmpty(Request.RouteValues["accountNumber"]?.ToString()))
             {
@@ -44,7 +44,7 @@ namespace BankAppUsingController.Controllers
                 return BadRequest("Account Number should be 1001");
             }
 
-            return Content(account.CurentBalance.ToString(), "text/plain");
+            return Content(account.CurrentBalance.ToString(), "text/plain");
         }
     }
 }
